@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мой сайт</title>
+
+  <style>
+    :root {
+      --text: #131313;
+      --bg: #f4f1ea;
+      --white: #ffffff;
+      --accent: #4d25ff;
+      --accent2: #e5328b;
+      --accent3: #ff8f32;
+      --lime: #d9ff66;
+      --muted: #9d998f;
+      --border: #bbb6aa;
+      --green: #17633b;
+
+      font-family: Inter, Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; }
+    body.menu-open { overflow: hidden; }
+
+    a { color: inherit; }
+    img { display: block; max-width: 100%; height: auto; }
+    button { font: inherit; cursor: pointer; }
+
+    .header, main, .footer { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding-block: 24px;
+    }
+
+    .logo { font-weight: 900; text-decoration: none; }
+    .nav { display: flex; align-items: center; gap: 24px; }
+    .nav a { text-decoration: none; }
+
+    .nav a.is-active {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .menu-button {
+      display: none;
+      padding: 10px 14px;
+      border: 1px solid var(--text);
+      border-radius: 999px;
+      background: transparent;
+    }
+
+    .nav-dropdown { position: relative; }
+    .nav-dropdown-toggle { padding: 0; border: 0; color: inherit; background: transparent; }
+
+    .nav-dropdown-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      z-index: 20;
+      min-width: 170px;
+      padding: 10px;
+      border-radius: 14px;
+      background: var(--white);
+      box-shadow: 0 16px 40px rgb(20 18 29 / 16%);
+    }
+
+    .nav-dropdown-menu a { display: block; padding: 8px 10px; border-radius: 8px; }
+    .nav-dropdown-menu a:hover { background: var(--bg); }
+
+    .hero {
+      display: grid;
+      align-content: end;
+      min-height: 520px;
+      padding: clamp(28px, 6vw, 72px);
+      border-radius: 28px;
+      color: var(--white);
+      background: linear-gradient(135deg, var(--accent), var(--accent2) 62%, var(--accent3));
+    }
+
+    .hero h1 { max-width: 850px; margin: 8px 0 20px; font-size: clamp(42px, 7vw, 84px); line-height: 0.95; }
+    .hero p:last-of-type { max-width: 620px; font-size: 18px; }
+    .hero .button { justify-self: start; margin-top: 12px; }
+
+    .eyebrow { margin: 0; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; }
+
+    .button {
+      padding: 13px 20px;
+      border: 0;
+      border-radius: 999px;
+      color: var(--white);
+      background: var(--text);
+    }
+
+    .button--small { padding: 9px 14px; }
+
+    .section { padding-block: 80px; }
+    .section-heading { margin-bottom: 28px; }
+    .section h2 { margin: 6px 0 0; font-size: clamp(34px, 5vw, 58px); }
+
+    .tabs-placeholder { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .tabs-placeholder button { padding: 10px 16px; border: 1px solid var(--border); border-radius: 999px; background: transparent; }
+    .tabs-placeholder .is-active { color: var(--white); border-color: var(--text); background: var(--text); }
+
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .project { min-height: 260px; padding: 22px; border-radius: 20px; background: var(--white); }
+    .project:nth-child(2) { background: var(--lime); }
+    .project:nth-child(3) { color: var(--white); background: var(--accent); }
+
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 0; list-style-position: inside; }
+    .steps li { padding: 24px; border-top: 2px solid var(--text); }
+
+    .faq-item { padding: 22px 0; border-top: 1px solid var(--muted); }
+    .faq-item h3 { margin: 0; }
+    .faq-item.is-open h3 { color: var(--accent); }
+
+    .faq-question {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      font-weight: 700;
+      text-align: left;
+    }
+
+    .faq-answer { margin: 12px 0 0; }
+
+    .slider { position: relative; }
+    .slide { min-height: 220px; padding: 28px; border-radius: 20px; background: var(--white); }
+    .slide h3 { margin: 0 0 12px; font-size: clamp(26px, 4vw, 42px); }
+
+    .slider-controls { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-top: 16px; }
+    .slider-controls button { width: 44px; height: 44px; border: 1px solid var(--text); border-radius: 50%; background: transparent; }
+
+    .modal {
+      width: min(560px, calc(100% - 32px));
+      max-height: 90vh;
+      overflow: auto;
+      padding: 34px;
+      border: 0;
+      border-radius: 24px;
+      color: var(--text);
+      background: var(--white);
+    }
+
+    .modal::backdrop { background: rgb(20 18 29 / 65%); }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 38px;
+      height: 38px;
+      border: 0;
+      border-radius: 50%;
+      background: #eeeaf7;
+    }
+
+    .form { display: grid; gap: 15px; margin-top: 24px; max-width: 560px; }
+    .form label:not(.checkbox) { display: grid; gap: 6px; font-weight: 800; }
+    .form input:not([type="checkbox"]) { width: 100%; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; }
+    .checkbox { display: flex; gap: 9px; align-items: flex-start; font-size: 14px; }
+    .form-message { margin: 0; padding: 12px; border-radius: 10px; }
+    .form-message:empty { display: none; }
+    .form-message.is-error { color: #8e1717; background: #ffe1e1; }
+    .form-message.is-success { color: #155d39; background: #dcf4e7; }
+
+    .cookie {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      left: 20px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: var(--white);
+      box-shadow: 0 18px 50px rgb(20 18 29 / 20%);
+    }
+
+    .cookie p { margin: 0; }
+
+    .footer { padding-block: 32px 56px; border-top: 1px solid var(--muted); }
+    .status--ready { color: var(--green); }
+
+    .nav.is-open { display: flex; }
+    .nav a:hover { opacity: 0.75; }
+    .menu-button:hover { color: var(--white); background: var(--text); }
+    .tabs-placeholder button:hover { border-color: var(--text); }
+    .faq-question:hover { color: var(--accent); }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+    @media (max-width: 760px) {
+      .nav { display: none; }
+      .nav.is-open { display: flex; flex-direction: column; align-items: stretch; width: 100%; gap: 12px; }
+      .header { flex-wrap: wrap; }
+      .menu-button { display: inline-flex; }
+      .hero { min-height: 440px; }
+      .grid, .steps { grid-template-columns: 1fr; }
+      .section { padding-block: 56px; }
+
+      .nav-dropdown-menu { position: static; min-width: 0; padding: 6px 0 0 14px; background: transparent; box-shadow: none; }
+      .cookie { flex-direction: column; align-items: stretch; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <a class="logo" href="#top">PIXEL/STUDIO</a>
+
+    <nav class="nav" id="nav" data-menu aria-label="Основная навигация">
+      <a href="#projects" data-nav-link data-target="projects">Проекты</a>
+      <a href="#process" data-nav-link data-target="process">Процесс</a>
+      <a href="#faq" data-nav-link data-target="faq">FAQ</a>
+
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-toggle" type="button" data-dropdown-toggle aria-expanded="false">
+          Ещё <span>▾</span>
+        </button>
+        <div class="nav-dropdown-menu" data-dropdown-menu hidden>
+          <a href="#contact">Контакты</a>
+        </div>
+      </div>
+    </nav>
+
+    <button class="menu-button" type="button" data-menu-toggle aria-expanded="false" aria-controls="nav">
+      <span class="menu-toggle__label">Меню</span>
+    </button>
+  </header>
+
+  <main id="top">
+
+    <section class="hero">
+      <p class="eyebrow">Портфолио студента</p>
+      <h1>Дизайн, который превращает идею в понятный интерфейс</h1>
+      <p>Учебный одностраничный сайт: адаптивная вёрстка, семантика и подготовка состояний.</p>
+
+      <button class="button" type="button" data-modal-open>
+        Записаться на консультацию
+      </button>
+    </section>
+
+    <section class="section" id="projects" data-section="projects" data-tabs>
+      <div class="section-heading">
+        <p class="eyebrow">Избранные работы</p>
+        <h2>Проекты</h2>
+      </div>
+
+      <div class="tabs-placeholder" role="tablist" aria-label="Категории проектов">
+        <button class="is-active" type="button" role="tab" aria-selected="true" data-tab="all">Все</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="brand">Айдентика</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="web">Веб</button>
+      </div>
+
+      <div class="grid" data-panel="all">
+        <article class="project"><h3>Городской фестиваль</h3><p>Айдентика и серия плакатов.</p></article>
+        <article class="project"><h3>Кофейня «Утро»</h3><p>Логотип и упаковка.</p></article>
+        <article class="project"><h3>Лендинг курса</h3><p>Прототип и адаптивная страница.</p></article>
+      </div>
+
+      <div class="grid" data-panel="brand" hidden>
+        <article class="project"><h3>Городской фестиваль</h3><p>Айдентика и серия плакатов.</p></article>
+        <article class="project"><h3>Кофейня «Утро»</h3><p>Логотип и упаковка.</p></article>
+      </div>
+
+      <div class="grid" data-panel="web" hidden>
+        <article class="project"><h3>Лендинг курса</h3><p>Прототип и адаптивная страница.</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="process" data-section="process" hidden>
+      <div class="section-heading">
+        <p class="eyebrow">Как я работаю</p>
+        <h2>Процесс</h2>
+      </div>
+      <ol class="steps">
+        <li><strong>Исследование.</strong> Задачи, аудитория, ограничения.</li>
+        <li><strong>Концепция.</strong> Наброски и структура.</li>
+        <li><strong>Дизайн.</strong> Макет, сетка, типографика.</li>
+        <li><strong>Передача.</strong> Вёрстка и проверка состояний.</li>
+      </ol>
+    </section>
+
+    <section class="section" id="faq" data-section="faq" data-accordion hidden>
+      <div class="section-heading">
+        <p class="eyebrow">Вопросы</p>
+        <h2>FAQ</h2>
+      </div>
+
+      <article class="faq-item" data-accordion-item>
+        <h3>
+          <button class="faq-question" type="button" data-accordion-button aria-expanded="false">
+            Сколько длится один проект? <span>+</span>
+          </button>
+        </h3>
+        <p class="faq-answer" data-accordion-content hidden>От двух до шести недель в зависимости от объёма.</p>
+      </article>
+
+      <article class="faq-item" data-accordion-item>
+        <h3>
+          <button class="faq-question" type="button" data-accordion-button aria-expanded="false">
+            Что входит в адаптивную вёрстку? <span>+</span>
+          </button>
+        </h3>
+        <p class="faq-answer" data-accordion-content hidden>Семантика, сетки, медиазапросы и проверка ширин 320, 768 и 1440 px.</p>
+      </article>
+
+      <article class="faq-item" data-accordion-item>
+        <h3>
+          <button class="faq-question" type="button" data-accordion-button aria-expanded="false">
+            Какие компоненты будут в ПР №4? <span>+</span>
+          </button>
+        </h3>
+        <p class="faq-answer" data-accordion-content hidden>Бургер-меню, табы проектов, аккордеон FAQ, слайдер, модальное окно, куки и форма.</p>
+      </article>
+    </section>
+
+    <section class="section" id="reviews">
+      <div class="section-heading">
+        <p class="eyebrow">Обратная связь</p>
+        <h2>Отзывы</h2>
+      </div>
+
+      <div class="slider" data-slider>
+        <article class="slide" data-slide>
+          <h3>Проект стал понятнее</h3>
+          <p>После переработки структуры пользователь быстрее находит нужный раздел.</p>
+        </article>
+        <article class="slide" data-slide hidden>
+          <h3>Адаптивность проверена</h3>
+          <p>Макет корректно работает на ширинах 320, 768 и 1440 px.</p>
+        </article>
+        <article class="slide" data-slide hidden>
+          <h3>Компоненты связаны</h3>
+          <p>Меню, табы и аккордеон работают без ошибок в Console.</p>
+        </article>
+
+        <div class="slider-controls">
+          <button type="button" data-slider-prev aria-label="Предыдущий слайд">←</button>
+          <span data-slider-counter>1 / 3</span>
+          <button type="button" data-slider-next aria-label="Следующий слайд">→</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="section-heading">
+        <p class="eyebrow">Связаться</p>
+        <h2>Контакты</h2>
+      </div>
+      <p>Почта: <a href="mailto:student@example.com">student@example.com</a></p>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>PIXEL/STUDIO — учебный проект.</p>
+    <p>Диагностика: <strong data-js-status>проверяем подключение...</strong></p>
+  </footer>
+
+  <dialog class="modal" data-modal aria-labelledby="modal-title">
+    <button class="modal-close" type="button" data-modal-close aria-label="Закрыть окно">×</button>
+    <p class="eyebrow">Модальное окно и форма</p>
+    <h2 id="modal-title">Регистрация</h2>
+
+    <form class="form" data-form novalidate>
+      <label>Имя<input name="name" autocomplete="name"></label>
+      <label>Email<input name="email" type="email" autocomplete="email"></label>
+      <label class="checkbox">
+        <input name="agreement" type="checkbox">
+        Я согласен на учебную обработку введённых данных
+      </label>
+      <button class="button" type="submit">Отправить</button>
+      <p class="form-message" data-form-message aria-live="polite"></p>
+    </form>
+  </dialog>
+
+  <div class="cookie" data-cookie hidden>
+    <p>Мы используем куки для корректной работы сайта.</p>
+    <button class="button button--small" type="button" data-cookie-accept>Принять</button>
+  </div>
+
+  <script>
+    "use strict";
+
+    function initMenu() {
+      const button = document.querySelector("[data-menu-toggle]");
+      const menu = document.querySelector("[data-menu]");
+      if (!button || !menu) return;
+
+      const label = button.querySelector(".menu-toggle__label");
+      const dropdownToggles = menu.querySelectorAll("[data-dropdown-toggle]");
+
+      const closeDropdowns = () => {
+        dropdownToggles.forEach((toggle) => {
+          toggle.setAttribute("aria-expanded", "false");
+          const item = toggle.closest(".nav-dropdown");
+          const list = item ? item.querySelector("[data-dropdown-menu]") : null;
+          if (list) list.hidden = true;
+        });
+      };
+
+      const setMenuState = (isOpen) => {
+        menu.classList.toggle("is-open", isOpen);
+        document.body.classList.toggle("menu-open", isOpen);
+        button.setAttribute("aria-expanded", String(isOpen));
+        if (label) label.textContent = isOpen ? "Закрыть" : "Меню";
+        if (!isOpen) closeDropdowns();
+      };
+
+      const closeMenu = () => setMenuState(false);
+
+      button.addEventListener("click", () => {
+        setMenuState(!menu.classList.contains("is-open"));
+      });
+
+      menu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", closeMenu);
+      });
+
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 760) closeMenu();
+      });
+
+      dropdownToggles.forEach((toggle) => {
+        const item = toggle.closest(".nav-dropdown");
+        const list = item ? item.querySelector("[data-dropdown-menu]") : null;
+        if (!list) return;
+
+        toggle.addEventListener("click", (event) => {
+          event.stopPropagation();
+          const willOpen = toggle.getAttribute("aria-expanded") !== "true";
+          closeDropdowns();
+          toggle.setAttribute("aria-expanded", String(willOpen));
+          list.hidden = !willOpen;
+        });
+      });
+
+      document.addEventListener("click", (event) => {
+        if (!menu.contains(event.target) && !button.contains(event.target)) closeMenu();
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeMenu();
+      });
+    }
+
+    function initSectionNav() {
+      const links = document.querySelectorAll("[data-nav-link]");
+      const sections = document.querySelectorAll("[data-section]");
+      if (!links.length || !sections.length) return;
+
+      const showSection = (target) => {
+        sections.forEach((section) => {
+          section.hidden = section.dataset.section !== target;
+        });
+
+        links.forEach((link) => {
+          link.classList.toggle("is-active", link.dataset.target === target);
+        });
+      };
+
+      links.forEach((link) => {
+        link.addEventListener("click", (event) => {
+          event.preventDefault();
+          const target = link.dataset.target;
+          showSection(target);
+
+          const menu = document.querySelector("[data-menu]");
+          const button = document.querySelector("[data-menu-toggle]");
+          if (menu && menu.classList.contains("is-open")) {
+            menu.classList.remove("is-open");
+            document.body.classList.remove("menu-open");
+            if (button) {
+              button.setAttribute("aria-expanded", "false");
+              const label = button.querySelector(".menu-toggle__label");
+              if (label) label.textContent = "Меню";
+            }
+          }
+        });
+      });
+
+      showSection(links[0].dataset.target);
+    }
+
+    function initTabs() {
+      document.querySelectorAll("[data-tabs]").forEach((tabsBlock) => {
+        const tabs = Array.from(tabsBlock.querySelectorAll("[data-tab]"));
+        const panels = Array.from(tabsBlock.querySelectorAll("[data-panel]"));
+        if (!tabs.length) return;
+
+        const activate = (tab) => {
+          const target = tab.dataset.tab;
+          tabs.forEach((item) => {
+            const isActive = item === tab;
+            item.classList.toggle("is-active", isActive);
+            item.setAttribute("aria-selected", String(isActive));
+          });
+          panels.forEach((panel) => {
+            panel.hidden = panel.dataset.panel !== target;
+          });
+        };
+
+        tabs.forEach((tab) => tab.addEventListener("click", () => activate(tab)));
+        const initial = tabs.find((tab) => tab.classList.contains("is-active")) || tabs[0];
+        activate(initial);
+      });
+    }
+
+    function initAccordion() {
+      document.querySelectorAll("[data-accordion]").forEach((accordion) => {
+        const buttons = Array.from(accordion.querySelectorAll("[data-accordion-button]"));
+
+        buttons.forEach((button) => {
+          button.addEventListener("click", () => {
+            const item = button.closest("[data-accordion-item]");
+            if (!item) return;
+            const content = item.querySelector("[data-accordion-content]");
+            const willOpen = button.getAttribute("aria-expanded") !== "true";
+
+            buttons.forEach((otherButton) => {
+              const otherItem = otherButton.closest("[data-accordion-item]");
+              if (!otherItem) return;
+              otherButton.setAttribute("aria-expanded", "false");
+              const otherIcon = otherButton.querySelector("span");
+              if (otherIcon) otherIcon.textContent = "+";
+              otherItem.classList.remove("is-open");
+              const otherContent = otherItem.querySelector("[data-accordion-content]");
+              if (otherContent) otherContent.hidden = true;
+            });
+
+            if (willOpen && content) {
+              button.setAttribute("aria-expanded", "true");
+              const icon = button.querySelector("span");
+              if (icon) icon.textContent = "-";
+              item.classList.add("is-open");
+              content.hidden = false;
+            }
+          });
+        });
+      });
+    }
+
+    function initSlider() {
+      document.querySelectorAll("[data-slider]").forEach((slider) => {
+        const slides = Array.from(slider.querySelectorAll("[data-slide]"));
+        const prevButton = slider.querySelector("[data-slider-prev]");
+        const nextButton = slider.querySelector("[data-slider-next]");
+        const counter = slider.querySelector("[data-slider-counter]");
+        if (!slides.length) return;
+
+        let currentIndex = 0;
+
+        const showSlide = (index) => {
+          currentIndex = (index + slides.length) % slides.length;
+          slides.forEach((slide, slideIndex) => {
+            slide.hidden = slideIndex !== currentIndex;
+          });
+          if (counter) counter.textContent = `${currentIndex + 1} / ${slides.length}`;
+        };
+
+        if (prevButton) prevButton.addEventListener("click", () => showSlide(currentIndex - 1));
+        if (nextButton) nextButton.addEventListener("click", () => showSlide(currentIndex + 1));
+        showSlide(currentIndex);
+      });
+    }
+
+    function initModal() {
+      const modal = document.querySelector("[data-modal]");
+      const openButtons = document.querySelectorAll("[data-modal-open]");
+      if (!modal || !openButtons.length) return;
+
+      const closeButton = modal.querySelector("[data-modal-close]");
+      let lastFocusedElement = null;
+
+      const openModal = (button) => {
+        lastFocusedElement = button;
+        if (typeof modal.showModal === "function") modal.showModal();
+        else modal.setAttribute("open", "");
+      };
+
+      const closeModal = () => {
+        if (typeof modal.close === "function" && modal.open) modal.close();
+        else modal.removeAttribute("open");
+      };
+
+      openButtons.forEach((button) => {
+        button.addEventListener("click", () => openModal(button));
+      });
+
+      if (closeButton) closeButton.addEventListener("click", closeModal);
+
+      modal.addEventListener("click", (event) => {
+        if (event.target === modal) closeModal();
+      });
+
+      modal.addEventListener("close", () => {
+        if (lastFocusedElement) lastFocusedElement.focus();
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && modal.open) closeModal();
+      });
+    }
+
+    function initCookie() {
+      const notice = document.querySelector("[data-cookie]");
+      if (!notice) return;
+
+      const acceptButton = notice.querySelector("[data-cookie-accept]");
+      const key = "cookie-accepted";
+      let accepted = false;
+
+      try { accepted = localStorage.getItem(key) === "1"; } catch (error) { accepted = false; }
+
+      if (!accepted) notice.hidden = false;
+
+      if (acceptButton) {
+        acceptButton.addEventListener("click", () => {
+          notice.hidden = true;
+          try { localStorage.setItem(key, "1"); } catch (error) {}
+        });
+      }
+    }
+
+    function initForm() {
+      document.querySelectorAll("[data-form]").forEach((form) => {
+        const message = form.querySelector("[data-form-message]");
+
+        const setMessage = (text, type) => {
+          if (!message) return;
+          message.textContent = text;
+          message.classList.toggle("is-error", type === "error");
+          message.classList.toggle("is-success", type === "success");
+        };
+
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+
+          const name = form.elements.name;
+          const email = form.elements.email;
+          const agreement = form.elements.agreement;
+
+          let error = "";
+
+          if (name && !name.value.trim()) error = "Введите имя.";
+          else if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) error = "Введите корректный email.";
+          else if (agreement && !agreement.checked) error = "Подтвердите согласие.";
+
+          if (error) {
+            setMessage(error, "error");
+            if (name && !name.value.trim()) name.focus();
+            else if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) email.focus();
+            else if (agreement) agreement.focus();
+            return;
+          }
+
+          setMessage("Форма отправлена. Спасибо!", "success");
+          form.reset();
+        });
+      });
+    }
+
+    function initStatus() {
+      const status = document.querySelector("[data-js-status]");
+      if (!status) return;
+      status.textContent = "JavaScript подключён";
+      status.classList.add("status--ready");
+    }
+
+    initMenu();
+    initSectionNav();
+    initTabs();
+    initAccordion();
+    initSlider();
+    initModal();
+    initCookie();
+    initForm();
+    initStatus();
+  </script>
+
+</body>
+</html>
